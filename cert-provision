@@ -11,7 +11,7 @@ require 'httparty'
 require 'optparse'
 
 CERT_API_BASE_URL   = 'https://certprovision-prod.iam.stanford.edu'.freeze
-CERT_API_TOKEN_URL  = 'https://keycloak.svc.stanford.edu/auth/realms/stanford-oauth-prod/protocol/openid-connect/token'.freeze
+CERT_API_TOKEN_URL  = 'https://keycloak.svc.stanford.edu/auth/realms/uit-authnz-prod/protocol/openid-connect/token'.freeze
 VAULT_SERVER        = 'https://vault.sul.stanford.edu/'.freeze
 VAULT_PATH          = 'puppet/data/'
 VAULT_METADATA_PATH = 'puppet/metadata/'
