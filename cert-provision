@@ -193,12 +193,7 @@ def openssl_csr(key, hostname, sans)
 
     # Add to required attributes for the request.
     attribute_values = OpenSSL::ASN1::Set [OpenSSL::ASN1::Sequence(extensions)]
-    [
-      OpenSSL::X509::Attribute.new('extReq', attribute_values),
-      OpenSSL::X509::Attribute.new('msExtReq', attribute_values)
-    ].each do |attribute|
-      request.add_attribute attribute
-    end
+    request.add_attribute OpenSSL::X509::Attribute.new('extReq', attribute_values)
   end
 
   request.sign(key, OpenSSL::Digest::SHA256.new)
