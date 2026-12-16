@@ -15,7 +15,6 @@ CERT_API_TOKEN_URL  = 'https://keycloak.svc.stanford.edu/auth/realms/uit-authnz-
 VAULT_SERVER        = 'https://vault.sul.stanford.edu/'.freeze
 VAULT_PATH          = 'puppet/data/'
 VAULT_METADATA_PATH = 'puppet/metadata/'
-VAULT_TOKEN         = '/etc/vault.token'
 
 NETDB_SERVER  = 'netdb-api.stanford.edu'
 $skip_netdb   = false
@@ -395,8 +394,9 @@ OptionParser.new do |opts|
   opts.on('--skip-netdb', 'Skip netdb alias lookup') { |v| $skip_netdb = v }
 end.parse!
 
+# Get the vault server.  The token is retrieved from a current vault cli login,
+# so make sure to log in again if needed.
 Vault.address = VAULT_SERVER
-Vault.token   = File.read(VAULT_TOKEN).chomp
 
 # Match command, exiting if none found.
 input = ARGV.shift
